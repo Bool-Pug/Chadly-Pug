@@ -62,6 +62,17 @@ return {
   },
 
   {
+    "iamironz/android-nvim-plugin",
+    lazy = false,
+    cond = function()
+      return os.getenv("ENABLE_ANDROID_NVIM") == "true"
+    end,
+    config = function()
+      require("android").setup()
+    end,
+  },
+
+  {
     "CRAG666/code_runner.nvim",
     config = function()
       require('code_runner').setup({
@@ -77,5 +88,12 @@ return {
     end,
     -- Lazy load on command
     cmd = { "RunCode", "RunFile", "RunProject" },
+  },
+
+  {
+    "mfussenegger/nvim-jdtls",
+    lazy = true,
+    filetype = "java"
+
   },
 }

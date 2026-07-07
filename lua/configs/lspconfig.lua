@@ -1,3 +1,6 @@
+-- Add Mason's bin directory to the system path within Neovim
+vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+
 require("nvchad.configs.lspconfig").defaults()
 
 ----------------------------------------------------------------------
@@ -45,9 +48,6 @@ vim.lsp.enable(standard_servers)
 vim.lsp.config("kotlin_language_server", {
   cmd_env = get_kotlin_env(),
 })
-vim.lsp.enable("kotlin_language_server")
-
--- 3. Enable Java (when you are ready to add it)
--- vim.lsp.enable("jdtls")
+vim.lsp.enable("kotlin_language_server") -- If there are lots of issues with kotlin_language_server, try running a gradle build in the directory first
 
 -- read :h vim.lsp.config for changing options of lsp servers
