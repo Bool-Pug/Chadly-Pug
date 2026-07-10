@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "tokyonight",
+	theme = "dark_horizon",
   transparency = false,
 
 	-- hl_override = {
@@ -19,6 +19,7 @@ M.ui = {
       tabufline = {
          lazyload = false
      }
+
 }
 
 
@@ -31,14 +32,16 @@ M.ui = {
        },
      },
 
-     telescope = { style = "bordered" }, -- borderless / bordered
+     telescope = {
+       style = "bordered",
+     }, -- borderless / bordered
 
      statusline = {
        enabled = true,
-       theme = "vscode", -- default/vscode/vscode_colored/minimal
+       theme = "vscode_colored", -- default/vscode/vscode_colored/minimal
        -- default/round/block/arrow separators work only for default statusline theme
        -- round and block will work for minimal theme only
-       separator_style = "arrow",
+       separator_style = "block",
        order = nil,
        modules = nil,
      },
@@ -70,5 +73,12 @@ M.nvdash = {
          "                            ",
     }
   }
+
+require('telescope').setup{
+  defaults = {
+    -- Use "truncate", or a number like 3 for strict shortening
+    path_display = { "smart" },
+  }
+}
 
 return M
