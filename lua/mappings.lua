@@ -15,20 +15,56 @@ map("n", "<leader>fr", "<cmd>Telescope lsp_references<CR>", { desc = "LSP Find R
 map("n", "<leader>fd", "<cmd>Telescope lsp_definitions<CR>", { desc = "LSP Go to Definition" })
 map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "LSP Document Symbols" })
 
--- Toggle Git Log Graph in a floating terminal window
-map({ "n", "t" }, "<leader>gl", function()
-  require("nvchad.term").toggle {
-    pos = "float",
-    id = "gitLogTerm",
-    cmd = "git lg; read",
-  }
-end, { desc = "Git log graph (all branches)" })
+local float_opts = {
+  row = 0.1,
+  col = 0.1,
+  width = 0.8,
+  height = 0.8,
+  border = "single",
+}
 
 -- Toggle Long Git Log Graph in a floating terminal window
 map({ "n", "t" }, "<leader>gll", function()
-  require("nvchad.term").toggle {
+  local nvterm = require "nvchad.term"
+  local name = "gitLogTermLong"
+  nvterm.toggle {
     pos = "float",
-    id = "gitLogTermLong",
+    id = name,
     cmd = "git lg2; read",
+    float_opts = float_opts,
   }
+  -- Set buffer-local mappings so Esc and q hide the terminal window
+  local bufnr = vim.api.nvim_get_current_buf()
+  local opts = { buffer = bufnr, silent = true }
+
+  -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
+  vim.keymap.set("t", "<Esc>", function()
+    nvterm.toggle { id = name, pos = "float" }
+  end, opts)
+  vim.keymap.set("t", "q", function()
+    nvterm.toggle { id = name, pos = "float" }
+  end, opts)
 end, { desc = "Long Git log graph (all branches)" })
+
+-- Toggle Long Git Log Graph in a floating terminal window
+map({ "n", "t" }, "<leader>gl", function()
+  local nvterm = require "nvchad.term"
+  local name = "gitLogTerm"
+  nvterm.toggle {
+    pos = "float",
+    id = name,
+    cmd = "git lg; read",
+    float_opts = float_opts,
+  }
+  -- Set buffer-local mappings so Esc and q hide the terminal window
+  local bufnr = vim.api.nvim_get_current_buf()
+  local opts = { buffer = bufnr, silent = true }
+
+  -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
+  vim.keymap.set("t", "<Esc>", function()
+    nvterm.toggle { id = name, pos = "float" }
+  end, opts)
+  vim.keymap.set("t", "q", function()
+    nvterm.toggle { id = name, pos = "float" }
+  end, opts)
+end, { desc = "Git log graph (all branches)" })
