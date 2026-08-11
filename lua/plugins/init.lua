@@ -19,7 +19,9 @@ return {
   {
     "williamboman/mason-lspconfig.nvim",
     lazy = false, -- Load on startup
-    opts = {},
+    opts = {
+      ensure_installed = {},
+    },
   },
 
   {
@@ -69,17 +71,20 @@ return {
 
   {
     "nvim-treesitter/nvim-treesitter",
-    opts = {
-      ensure_installed = {
-        "vim",
-        "lua",
-        "vimdoc",
-        "html",
-        "css",
-        "python",
-        "kotlin",
-        "java",
-      },
+    lazy = false,
+    build = ":TSUpdate",
+    ensure_installed = {
+      "vim",
+      "lua",
+      "vimdoc",
+      "html",
+      "css",
+      "python",
+      "kotlin",
+      "java",
+      "yaml",
+      "bash",
+      "swift",
     },
   },
 

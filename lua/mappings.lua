@@ -6,14 +6,19 @@ local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
-map("n", " w", ":w<enter>")
-map("n", " q", ":q<enter>")
+map("n", "<leader>w", ":w<enter>")
+map("n", "<leader>q", ":q<enter>")
+map("n", "<leader>qq", ":q!<enter>")
 map("n", "<leader>rc", ":RunCode<CR>", { desc = "Run Code" })
 map("n", "<leader>rf", ":RunFile<CR>", { desc = "Run File" })
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 map("n", "<leader>fr", "<cmd>Telescope lsp_references<CR>", { desc = "LSP Find References (Occurrences)" })
 map("n", "<leader>fd", "<cmd>Telescope lsp_definitions<CR>", { desc = "LSP Go to Definition" })
 map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "LSP Document Symbols" })
+
+require "smart_selector"
+
+-- Mappings and setup for git log keybinds
 
 local float_opts = {
   row = 0.1,
