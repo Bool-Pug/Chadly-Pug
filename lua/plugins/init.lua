@@ -120,6 +120,10 @@ return {
     "CRAG666/code_runner.nvim",
     config = function()
       require("code_runner").setup {
+        mode = "tab",
+        float = {
+          border = "single",
+        },
         filetype = {
           java = "cd $dir && javac $fileName && java $fileNameWithoutExt",
           kotlin = "cd $dir && kotlinc $fileName -include-runtime -d $fileNameWithoutExt.jar && java -jar $fileNameWithoutExt.jar",

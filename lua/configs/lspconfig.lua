@@ -38,30 +38,43 @@ local function get_kotlin_env()
   end
   return env
 end
+
 ----------------------------------------------------------------------
-
--- 1. Enable standard servers normally
+-- 1. Enable standard non-Mason / custom LSPs
+----------------------------------------------------------------------
 local standard_servers = { "html", "cssls", "pyright", "gh_actions_ls", "yaml-language-server", "xcode-build-server" }
+for _, server in ipairs(standard_servers) do
+  vim.lsp.enable(server)
+end
 
--- Enable All Mason LSPs
+----------------------------------------------------------------------
+-- 2. Process Mason installed servers (Deferring codebook)
+----------------------------------------------------------------------
 local mason_lsp_config = require "mason-lspconfig"
-vim.lsp.enable(mason_lsp_config.get_installed_servers())
-vim.lsp.enable(standard_servers)
-vim.lsp.enable "codebook" -- Always useful to have a spellcheck running
+local installed_servers = mason_lsp_config.get_installed_servers()
 
--- 2. Enable Kotlin separately with our cross-device environment fallback
+for _, lsp in ipairs(installed_servers) do
+  if lsp ~= "kotlin_language_server" then -- Handled separately below
+    vim.lsp.enable(lsp)
+  end
+end
+
+----------------------------------------------------------------------
+-- 3. Configure and enable Kotlin separately
+----------------------------------------------------------------------
 vim.lsp.config("kotlin_language_server", {
   cmd_env = get_kotlin_env(),
 })
 vim.lsp.enable "kotlin_language_server"
 
--- read :h vim.lsp.config for changing options of lsp servers
-
+----------------------------------------------------------------------
+-- 4. Custom Server Configurations
+----------------------------------------------------------------------
 vim.lsp.config("gh_actions_ls", {
   filetypes = { "yaml.github" },
 })
 
--- Define the sourcekit configuration table for Swift
+-- Swift / SourceKit configuration
 local swift_lsp = {
   cmd = { vim.fn.has "mac" == 1 and vim.trim(vim.fn.system "xcrun -f sourcekit-lsp") or "sourcekit-lsp" },
   filetypes = { "swift", "c", "cpp", "objective-c", "objective-cpp" },
@@ -89,8 +102,5 @@ local swift_lsp = {
   },
 }
 
--- 1. Register the configuration under the server name "sourcekit"
 vim.lsp.config("sourcekit", swift_lsp)
-
--- 2. Enable it by passing its registered string name
 vim.lsp.enable "sourcekit"

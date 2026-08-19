@@ -7,7 +7,7 @@ local M = {}
 
 M.base46 = {
   theme = "chadracula-evondev",
-  transparency = false,
+  transparency = true,
 
   hl_override = {
     Comment = { italic = true },
@@ -17,7 +17,7 @@ M.base46 = {
 
 M.ui = {
   tabufline = {
-    lazyload = false,
+    lazyload = true,
   },
 }
 
