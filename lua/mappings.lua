@@ -8,6 +8,7 @@ map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 map("n", "<leader>w", ":w<enter>")
 map("n", "<leader>q", ":q<enter>")
+map("n", "<leader>wq", ":wq<enter>")
 map("n", "<leader>qq", ":q!<enter>")
 map("n", "<leader>rc", ":RunCode<CR>", { desc = "Run Code" })
 map("n", "<leader>rf", ":RunFile<CR>", { desc = "Run File" })
@@ -16,7 +17,11 @@ map("n", "<leader>fr", "<cmd>Telescope lsp_references<CR>", { desc = "LSP Find R
 map("n", "<leader>fd", "<cmd>Telescope lsp_definitions<CR>", { desc = "LSP Go to Definition" })
 map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "LSP Document Symbols" })
 
-require "smart_selector"
+map("n", "<CR>", "van", { desc = "Select around current node", remap = true })
+map("v", "<CR>", "an", { desc = "Select around current node", remap = true })
+
+map("n", "<BS>", "vin", { desc = "Select inside current node", remap = true })
+map("v", "<BS>", "in", { desc = "Select inside current node", remap = true })
 
 -- Mappings and setup for git log keybinds
 
