@@ -5,7 +5,7 @@ require "nvchad.mappings"
 local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
-map({ "i", "v", "c" }, "jk", "<ESC>", { remap = true })
+map({ "i", "v", "t" }, "jk", "<ESC>", { remap = true })
 map("n", "<leader>w", ":w<enter>")
 map("n", "<leader>q", ":q<enter>")
 map("n", "<leader>wq", ":wq<enter>")
@@ -33,37 +33,44 @@ local float_opts = {
   border = "single",
 }
 
-local function terminalPopup(keybind, name, command, quitWithQ)
+local function terminalPopup(keybind, name, command, limited_quit_keymaps)
   map({ "n", "t" }, keybind, function()
     local nvterm = require "nvchad.term"
-    nvterm.toggle {
+    nvterm.runner {
       pos = "float",
       id = name,
-      cmd = command,
+      cmd = command .. "; exit",
       float_opts = float_opts,
     }
     -- Set buffer-local mappings so Esc and q hide the terminal window
     local bufnr = vim.api.nvim_get_current_buf()
     local opts = { buffer = bufnr, silent = true }
 
-    -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
-    vim.keymap.set("t", "<Esc>", function()
-      nvterm.toggle { id = name, pos = "float" }
-    end, opts)
+    local close_term = function()
+      if vim.api.nvim_buf_is_valid(bufnr) then
+        vim.api.nvim_buf_delete(bufnr, { force = true })
+      end
+    end
 
-    if quitWithQ then
-      vim.keymap.set("t", "q", function()
-        nvterm.toggle { id = name, pos = "float" }
-      end, opts)
+    -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
+
+    if limited_quit_keymaps ~= 0 then
+      if limited_quit_keymaps >= 1 then
+        vim.keymap.set("t", "q", close_term)
+      end
+
+      if limited_quit_keymaps >= 2 then
+        vim.keymap.set("t", "<Esc>", close_term)
+      end
     end
   end)
 end
 
-terminalPopup("<leader>gll", "gitLogTermLong", "git lg2; read", true)
+terminalPopup("<leader>gll", "gitLogTermLong", "git lg2; read", 1)
 
-terminalPopup("<leader>gl", "gitLogTermShort", "git lg1; read", true)
+terminalPopup("<leader>gl", "gitLogTermShort", "git lg1; read", 1)
 
-terminalPopup("<leader>gc", "gitCommit", "git commit", false)
+terminalPopup("<leader>gc", "gitCommit", "git commit", 0)
 
 -- Toggle Long Git Log Graph in a floating terminal window
 -- map({ "n", "t" }, "<leader>gll", function()
