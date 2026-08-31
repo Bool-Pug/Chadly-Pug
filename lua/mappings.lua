@@ -5,7 +5,7 @@ require "nvchad.mappings"
 local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
-map("i", "jk", "<ESC>")
+map({ "i", "v", "c" }, "jk", "<ESC>", { remap = true })
 map("n", "<leader>w", ":w<enter>")
 map("n", "<leader>q", ":q<enter>")
 map("n", "<leader>wq", ":wq<enter>")
@@ -33,7 +33,7 @@ local float_opts = {
   border = "single",
 }
 
-function terminalPopup(keybind, name, command)
+local function terminalPopup(keybind, name, command, quitWithQ)
   map({ "n", "t" }, keybind, function()
     local nvterm = require "nvchad.term"
     nvterm.toggle {
@@ -50,17 +50,20 @@ function terminalPopup(keybind, name, command)
     vim.keymap.set("t", "<Esc>", function()
       nvterm.toggle { id = name, pos = "float" }
     end, opts)
-    vim.keymap.set("t", "q", function()
-      nvterm.toggle { id = name, pos = "float" }
-    end, opts)
+
+    if quitWithQ then
+      vim.keymap.set("t", "q", function()
+        nvterm.toggle { id = name, pos = "float" }
+      end, opts)
+    end
   end)
 end
 
-terminalPopup("<leader>gll", "gitLogTermLong", "git lg2; read")
+terminalPopup("<leader>gll", "gitLogTermLong", "git lg2; read", true)
 
-terminalPopup("<leader>gl", "gitLogTermShort", "git lg1; read")
+terminalPopup("<leader>gl", "gitLogTermShort", "git lg1; read", true)
 
-terminalPopup("<leader>gc", "gitCommit", "git commit")
+terminalPopup("<leader>gc", "gitCommit", "git commit", false)
 
 -- Toggle Long Git Log Graph in a floating terminal window
 -- map({ "n", "t" }, "<leader>gll", function()
