@@ -33,48 +33,77 @@ local float_opts = {
   border = "single",
 }
 
+function terminalPopup(keybind, name, command)
+  map({ "n", "t" }, keybind, function()
+    local nvterm = require "nvchad.term"
+    nvterm.toggle {
+      pos = "float",
+      id = name,
+      cmd = command,
+      float_opts = float_opts,
+    }
+    -- Set buffer-local mappings so Esc and q hide the terminal window
+    local bufnr = vim.api.nvim_get_current_buf()
+    local opts = { buffer = bufnr, silent = true }
+
+    -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
+    vim.keymap.set("t", "<Esc>", function()
+      nvterm.toggle { id = name, pos = "float" }
+    end, opts)
+    vim.keymap.set("t", "q", function()
+      nvterm.toggle { id = name, pos = "float" }
+    end, opts)
+  end)
+end
+
+terminalPopup("<leader>gll", "gitLogTermLong", "git lg2; read")
+
+terminalPopup("<leader>gl", "gitLogTermShort", "git lg1; read")
+
+terminalPopup("<leader>gc", "gitCommit", "git commit")
+
 -- Toggle Long Git Log Graph in a floating terminal window
-map({ "n", "t" }, "<leader>gll", function()
-  local nvterm = require "nvchad.term"
-  local name = "gitLogTermLong"
-  nvterm.toggle {
-    pos = "float",
-    id = name,
-    cmd = "git lg2; read",
-    float_opts = float_opts,
-  }
-  -- Set buffer-local mappings so Esc and q hide the terminal window
-  local bufnr = vim.api.nvim_get_current_buf()
-  local opts = { buffer = bufnr, silent = true }
+-- map({ "n", "t" }, "<leader>gll", function()
+--   local nvterm = require "nvchad.term"
+--   local name = "gitLogTermLong"
+--   nvterm.toggle {
+--     pos = "float",
+--     id = name,
+--     cmd = "git lg2; read",
+--     float_opts = float_opts,
+--   }
+--   -- Set buffer-local mappings so Esc and q hide the terminal window
+--   local bufnr = vim.api.nvim_get_current_buf()
+--   local opts = { buffer = bufnr, silent = true }
+--
+--   -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
+--   vim.keymap.set("t", "<Esc>", function()
+--     nvterm.toggle { id = name, pos = "float" }
+--   end, opts)
+--   vim.keymap.set("t", "q", function()
+--     nvterm.toggle { id = name, pos = "float" }
+--   end, opts)
+-- end, { desc = "Long Git log graph (all branches)" })
 
-  -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
-  vim.keymap.set("t", "<Esc>", function()
-    nvterm.toggle { id = name, pos = "float" }
-  end, opts)
-  vim.keymap.set("t", "q", function()
-    nvterm.toggle { id = name, pos = "float" }
-  end, opts)
-end, { desc = "Long Git log graph (all branches)" })
-
--- Toggle Long Git Log Graph in a floating terminal window
-map({ "n", "t" }, "<leader>gl", function()
-  local nvterm = require "nvchad.term"
-  local name = "gitLogTerm"
-  nvterm.toggle {
-    pos = "float",
-    id = name,
-    cmd = "git lg; read",
-    float_opts = float_opts,
-  }
-  -- Set buffer-local mappings so Esc and q hide the terminal window
-  local bufnr = vim.api.nvim_get_current_buf()
-  local opts = { buffer = bufnr, silent = true }
-
-  -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
-  vim.keymap.set("t", "<Esc>", function()
-    nvterm.toggle { id = name, pos = "float" }
-  end, opts)
-  vim.keymap.set("t", "q", function()
-    nvterm.toggle { id = name, pos = "float" }
-  end, opts)
-end, { desc = "Git log graph (all branches)" })
+-- -- Toggle Long Git Log Graph in a floating terminal window
+-- map({ "n", "t" }, "<leader>gl", function()
+--   local nvterm = require "nvchad.term"
+--   local name = "gitLogTerm"
+--   nvterm.toggle {
+--     pos = "float",
+--     id = name,
+--     cmd = "git lg; read",
+--     float_opts = float_opts,
+--   }
+--   -- Set buffer-local mappings so Esc and q hide the terminal window
+--   local bufnr = vim.api.nvim_get_current_buf()
+--   local opts = { buffer = bufnr, silent = true }
+--
+--   -- Pressing <Esc> or 'q' in terminal mode toggles/hides the window
+--   vim.keymap.set("t", "<Esc>", function()
+--     nvterm.toggle { id = name, pos = "float" }
+--   end, opts)
+--   vim.keymap.set("t", "q", function()
+--     nvterm.toggle { id = name, pos = "float" }
+--   end, opts)
+-- end, { desc = "Git log graph (all branches)" })
