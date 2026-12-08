@@ -16,15 +16,9 @@ M.base46 = {
 }
 
 M.ui = {
-  tabufline = {
-    lazyload = true,
-  },
-}
-
-M.ui = {
   cmp = {
     lspkind_text = true,
-    style = "default", -- default/flat_light/flat_dark/atom/atom_colored
+    style = "default",
     format_colors = {
       lsp = true,
     },
@@ -32,25 +26,19 @@ M.ui = {
 
   telescope = {
     style = "bordered",
-  }, -- borderless / bordered
+  },
 
   statusline = {
     enabled = true,
-    theme = "vscode_colored", -- default/vscode/vscode_colored/minimal
-    -- default/round/block/arrow separators work only for default statusline theme
-    -- round and block will work for minimal theme only
+    theme = "vscode_colored",
     separator_style = "block",
-    order = nil,
-    modules = nil,
   },
 
-  -- lazyload it when there are 1+ buffers
   tabufline = {
     enabled = true,
     lazyload = true,
     treeOffsetFt = "NvimTree",
     order = { "treeOffset", "buffers", "tabs", "btns" },
-    modules = nil,
     bufwidth = 40,
     padding = 2,
   },
@@ -58,7 +46,6 @@ M.ui = {
 
 M.nvdash = {
   load_on_startup = true,
-
   header = {
     "                            ",
     " ██████╗██╗  ██╗ █████╗ ██████╗ ██╗  ██╗   ██╗    ██████╗ ██╗   ██╗ ██████╗ ",
@@ -68,32 +55,6 @@ M.nvdash = {
     "╚██████╗██║  ██║██║  ██║██████╔╝███████╗██║       ██║     ╚██████╔╝╚██████╔╝",
     " ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚══════╝╚═╝       ╚═╝      ╚═════╝  ╚═════╝ ",
     "                            ",
-  },
-}
-
-require("telescope").setup {
-  dependencies = { "nvim-treesitter/nvim-treesitter" },
-  defaults = {
-    -- Use "truncate", or a number like 3 for strict shortening
-    path_display = { "smart" },
-    pickers = {
-      current_buffer_fuzzy_find = {
-        previewer = true,
-        layout_strategy = "horizontal",
-      },
-    },
-  },
-  pickers = {
-    current_buffer_fuzzy_find = {
-      previewer = true,
-      layout_strategy = "horizontal",
-    },
-  },
-}
-
-vim.filetype.add {
-  pattern = {
-    [".*/%.github/workflows/.*%.ya?ml"] = "yaml.github",
   },
 }
 

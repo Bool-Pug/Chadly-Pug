@@ -16,6 +16,9 @@ map("n", "<leader>rf", ":RunFile<CR>", { desc = "Run File" })
 map("n", "<leader>fr", "<cmd>Telescope lsp_references<CR>", { desc = "LSP Find References (Occurrences)" })
 map("n", "<leader>fd", "<cmd>Telescope lsp_definitions<CR>", { desc = "LSP Go to Definition" })
 map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "LSP Document Symbols" })
+map("n", "<leader>ca", function()
+  vim.lsp.buf.code_action()
+end, { desc = "LSP Document Symbols" })
 
 map("n", "<CR>", "van", { desc = "Select around current node", remap = true })
 map("v", "<CR>", "an", { desc = "Select around current node", remap = true })
@@ -68,8 +71,8 @@ local function terminalPopup(keybind, name, command, limited_quit_keymaps)
   end)
 end
 
-terminalPopup("<leader>gll", "gitLogTermLong", "git lg2; read", 2)
-terminalPopup("<leader>gl", "gitLogTermShort", "git lg1; read", 2)
+-- terminalPopup("<leader>gll", "gitLogTermLong", "git lg2; read", 2)
+terminalPopup("<leader>gl", "gitLogTermShort", "git lg; read", 2)
 
 terminalPopup("<leader>gc", "gitCommit", "git commit", 0)
 terminalPopup("<leader>gp", "gitPush", "git push", 2)

@@ -1,6 +1,6 @@
 local formatters_by_ft = {
   lua = { "stylua" },
-  python = { "ruff" },
+  python = { "ruff_fix", "ruff_format", lsp_format = "fallback" },
 
   -- Pseudo Text Formaters
   css = { "prettier" },
