@@ -30,7 +30,6 @@ return {
       function()
         local term = require "betterTerm"
         term.open(1)
-        term.rename "git"
         term.send("git push", 1, { clean = true, interrupt = true })
       end,
       desc = "Open BetterTerm 0",
@@ -41,7 +40,6 @@ return {
       function()
         local term = require "betterTerm"
         term.open(1)
-        term.rename "git"
         term.send("git commit", 1, { clean = true, interrupt = true })
       end,
       desc = "Open BetterTerm 0",
@@ -52,7 +50,7 @@ return {
     display = "float",
     size = 20,
     jump_tab_mapping = "<A-$tab>",
-    startInserted = false,
+    startInserted = true,
     float_config = {
       relative = "editor",
       width = nil,
@@ -62,6 +60,10 @@ return {
       border = "rounded",
       anchor = nil,
       style = "minimal",
+    },
+    predefined = {
+      { index = 0, name = "terminal" },
+      { index = 1, name = "git" },
     },
   },
 }
