@@ -5,6 +5,7 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search h
 map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" })
 map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit file" })
 map("n", "<leader>wq", "<cmd>wq<CR>", { desc = "Save and Quit file" })
+map("n", "<leader>ww", "<cmd>noautocmd write<CR>", { desc = "Save file" })
 
 map("n", "q<leader>", "")
 

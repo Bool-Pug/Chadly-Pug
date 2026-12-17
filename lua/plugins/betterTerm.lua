@@ -24,6 +24,28 @@ return {
       end,
       desc = "Select terminal",
     },
+    {
+      mode = { "n", "t" },
+      "<leader>gp",
+      function()
+        local term = require "betterTerm"
+        term.open(1)
+        term.rename "git"
+        term.send("git push", 1, { clean = true, interrupt = true })
+      end,
+      desc = "Open BetterTerm 0",
+    },
+    {
+      mode = { "n", "t" },
+      "<leader>gc",
+      function()
+        local term = require "betterTerm"
+        term.open(1)
+        term.rename "git"
+        term.send("git commit", 1, { clean = true, interrupt = true })
+      end,
+      desc = "Open BetterTerm 0",
+    },
   },
   opts = {
     position = "bot",
