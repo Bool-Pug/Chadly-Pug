@@ -57,7 +57,7 @@ return {
       height = 0.8,
       row = nil,
       col = nil,
-      border = "rounded",
+      border = "double",
       anchor = nil,
       style = "minimal",
     },
