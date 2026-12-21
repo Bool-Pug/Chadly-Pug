@@ -10,6 +10,7 @@ return {
     -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
     require("blink.cmp").build():pwait()
   end,
+  event = { "InsertEnter", "CmdlineEnter" },
 
   ---@module 'blink.cmp'
   ---@type blink.cmp.Config

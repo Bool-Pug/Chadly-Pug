@@ -7,6 +7,8 @@ map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit file" })
 map("n", "<leader>wq", "<cmd>wq<CR>", { desc = "Save and Quit file" })
 map("n", "<leader>ww", "<cmd>noautocmd write<CR>", { desc = "Save file" })
 
+map("n", "<leader>ll", "<cmd>Lazy<CR>", { desc = "Open Lazy" })
+
 map("n", "q<leader>", "")
 
 map("n", "<leader>p", vim.diagnostic.open_float, { desc = "Line diagnostics" })

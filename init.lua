@@ -52,8 +52,8 @@ vim.diagnostic.config {
 }
 
 -- ── Appearance
--- opt.background = "dark"
--- opt.termguicolors = true
+opt.background = "dark"
+opt.termguicolors = true
 opt.cursorline = true
 opt.signcolumn = "yes"
 opt.scrolloff = 15
