@@ -7,7 +7,7 @@ local opt = vim.opt
 
 -- ── General
 opt.number = true
-opt.relativenumber = true
+opt.relativenumber = false
 opt.mouse = "a"
 opt.clipboard = "unnamedplus"
 opt.undofile = true

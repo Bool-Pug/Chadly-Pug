@@ -6,7 +6,6 @@ return {
     config = {
       firewall = {
         enabled = true,
-        auto_managed = false,
       },
     },
   },
