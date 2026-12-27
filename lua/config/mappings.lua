@@ -66,6 +66,7 @@ map("n", "<leader>fq", builtin.quickfix, { desc = "Telescope quickfix list" })
 
 -- Bufferline
 map("n", "<leader>x", "<Cmd>bd<CR>", { desc = "Close buffer" })
+map("n", "<leader>n", "<Cmd>tabnew<CR>", { desc = "New tab" })
 map("n", "<leader><leader>", "<Cmd>e #<CR>", { desc = "Cycle most recent buffers" })
 map("n", "<leader>1", "<Cmd>BufferLineGoToBuffer 1<CR>", { desc = "Bufferline goto buffer 1" })
 map("n", "<leader>2", "<Cmd>BufferLineGoToBuffer 2<CR>", { desc = "Bufferline goto buffer 2" })

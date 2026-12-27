@@ -26,13 +26,23 @@ return {
     },
     {
       mode = { "n", "t" },
+      "<leader>gl",
+      function()
+        local term = require "betterTerm"
+        term.open(1)
+        term.send("git lg", 1, { clean = true, interrupt = true })
+      end,
+      desc = "Open git log",
+    },
+    {
+      mode = { "n", "t" },
       "<leader>gp",
       function()
         local term = require "betterTerm"
         term.open(1)
         term.send("git push", 1, { clean = true, interrupt = true })
       end,
-      desc = "Open BetterTerm 0",
+      desc = "git push",
     },
     {
       mode = { "n", "t" },
@@ -42,7 +52,7 @@ return {
         term.open(1)
         term.send("git commit", 1, { clean = true, interrupt = true })
       end,
-      desc = "Open BetterTerm 0",
+      desc = "git commit",
     },
   },
   opts = {
