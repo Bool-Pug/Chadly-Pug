@@ -1,4 +1,5 @@
 {
+  "actions-preview.nvim": { "branch": "master", "commit": "0ac9c2aa3cfc8c885321c0862b50b6b1c3392405" },
   "barbecue": { "branch": "main", "commit": "3e31404f0b93a2c30d151abf0648650ac811c664" },
   "betterTerm.nvim": { "branch": "main", "commit": "39bac98e7635ee3131b1ac4dfbb2f0ab88d6300b" },
   "blink.cmp": { "branch": "main", "commit": "450825b13c2a0053ce045c7401593e55343aa8db" },

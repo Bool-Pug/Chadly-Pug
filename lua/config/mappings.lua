@@ -78,3 +78,6 @@ map("n", "<leader>7", "<Cmd>BufferLineGoToBuffer 7<CR>", { desc = "Bufferline go
 map("n", "<leader>8", "<Cmd>BufferLineGoToBuffer 8<CR>", { desc = "Bufferline goto buffer 8" })
 map("n", "<leader>9", "<Cmd>BufferLineGoToBuffer 9<CR>", { desc = "Bufferline goto buffer 9" })
 map("n", "<leader>0", "<Cmd>BufferLineGoToBuffer 10<CR>", { desc = "Bufferline goto buffer 10" })
+
+-- Code Actions
+map({ "v", "n" }, "<leader>ca", require("actions-preview").code_actions)
