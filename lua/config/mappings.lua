@@ -5,7 +5,7 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search h
 map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" })
 map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit file" })
 map("n", "<leader>wq", "<cmd>wq<CR>", { desc = "Save and Quit file" })
-map("n", "<leader>ww", "<cmd>noautocmd write<CR>", { desc = "Save file" })
+map("n", "<leader>ww", "<cmd>noautocmd write<CR>", { desc = "Save file without autocommands(format)" })
 
 map("n", "<leader>ll", "<cmd>Lazy<CR>", { desc = "Open Lazy" })
 
@@ -81,3 +81,6 @@ map("n", "<leader>0", "<Cmd>BufferLineGoToBuffer 10<CR>", { desc = "Bufferline g
 
 -- Code Actions
 map({ "v", "n" }, "<leader>ca", require("actions-preview").code_actions)
+
+-- Rename Token
+map("n", "<leader>rn", vim.lsp.buf.rename)
