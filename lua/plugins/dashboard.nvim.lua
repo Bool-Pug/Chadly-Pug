@@ -37,6 +37,14 @@ return {
             action = "Telescope git_status",
             key = "g",
           },
+          {
+            icon = " ",
+            icon_hl = "@variable",
+            desc = "Quit",
+            group = "Label",
+            action = "q",
+            key = "q",
+          },
         },
         footer = {
           "",
